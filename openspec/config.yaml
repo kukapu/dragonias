@@ -1,0 +1,66 @@
+schema: spec-driven
+
+context: |
+  Tech stack: Greenfield Elixir project targeting Phoenix + Phoenix LiveView.
+  HTTP: Req planned for OpenRouter API calls.
+  Runtime: GenServers planned for Director, DM, and Player processes.
+  Realtime: Phoenix PubSub planned for in-app coordination.
+  Data: No database planned for the MVP.
+  Testing: ExUnit via `mix test`; Phoenix testing stack expected after scaffold.
+  Style: No project-level lint/type tooling detected yet in the empty repo.
+
+strict_tdd: true
+
+testing:
+  detected: 2026-04-13
+  source: planned-stack-greenfield
+  strict_tdd: true
+  test_runner:
+    framework: ExUnit
+    command: mix test
+  layers:
+    unit:
+      available: true
+      tool: ExUnit
+    integration:
+      available: true
+      tool: Phoenix.ConnTest + Phoenix.LiveViewTest
+    e2e:
+      available: false
+      tool: "—"
+  coverage:
+    available: true
+    command: mix test --cover
+  quality_tools:
+    linter:
+      available: false
+      command: "—"
+    type_checker:
+      available: false
+      command: "—"
+    formatter:
+      available: true
+      command: mix format
+
+rules:
+  proposal:
+    - Include rollback plan for risky changes
+    - Identify affected modules/packages
+  specs:
+    - Use Given/When/Then format for scenarios
+    - Use RFC 2119 keywords (MUST, SHALL, SHOULD, MAY)
+  design:
+    - Include sequence diagrams for complex flows
+    - Document architecture decisions with rationale
+  tasks:
+    - Group tasks by phase (infrastructure, implementation, testing)
+    - Use hierarchical numbering (1.1, 1.2, etc.)
+    - Keep tasks small enough to complete in one session
+  apply:
+    - Follow existing code patterns and conventions
+    - Load relevant coding skills for the project stack
+  verify:
+    - Run tests if test infrastructure exists
+    - Compare implementation against every spec scenario
+  archive:
+    - Warn before merging destructive deltas (large removals)

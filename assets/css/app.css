@@ -1,0 +1,534 @@
+/* See the Tailwind configuration guide for advanced usage
+   https://tailwindcss.com/docs/configuration */
+
+@import "tailwindcss" source(none);
+@source "../css";
+@source "../js";
+@source "../../lib/dragonias_web";
+
+/* A Tailwind plugin that makes "hero-#{ICON}" classes available.
+   The heroicons installation itself is managed by your mix.exs */
+@plugin "../vendor/heroicons";
+
+/* daisyUI Tailwind Plugin. You can update this file by fetching the latest version with:
+   curl -sLO https://github.com/saadeghi/daisyui/releases/latest/download/daisyui.js
+   Make sure to look at the daisyUI changelog: https://daisyui.com/docs/changelog/ */
+@plugin "../vendor/daisyui" {
+  themes: false;
+}
+
+/* daisyUI theme plugin. You can update this file by fetching the latest version with:
+  curl -sLO https://github.com/saadeghi/daisyui/releases/latest/download/daisyui-theme.js
+  We ship with two themes, a light one inspired on Phoenix colors and a dark one inspired
+  on Elixir colors. Build your own at: https://daisyui.com/theme-generator/ */
+@plugin "../vendor/daisyui-theme" {
+  name: "dark";
+  default: false;
+  prefersdark: true;
+  color-scheme: "dark";
+  --color-base-100: oklch(30.33% 0.016 252.42);
+  --color-base-200: oklch(25.26% 0.014 253.1);
+  --color-base-300: oklch(20.15% 0.012 254.09);
+  --color-base-content: oklch(97.807% 0.029 256.847);
+  --color-primary: oklch(58% 0.233 277.117);
+  --color-primary-content: oklch(96% 0.018 272.314);
+  --color-secondary: oklch(58% 0.233 277.117);
+  --color-secondary-content: oklch(96% 0.018 272.314);
+  --color-accent: oklch(60% 0.25 292.717);
+  --color-accent-content: oklch(96% 0.016 293.756);
+  --color-neutral: oklch(37% 0.044 257.287);
+  --color-neutral-content: oklch(98% 0.003 247.858);
+  --color-info: oklch(58% 0.158 241.966);
+  --color-info-content: oklch(97% 0.013 236.62);
+  --color-success: oklch(60% 0.118 184.704);
+  --color-success-content: oklch(98% 0.014 180.72);
+  --color-warning: oklch(66% 0.179 58.318);
+  --color-warning-content: oklch(98% 0.022 95.277);
+  --color-error: oklch(58% 0.253 17.585);
+  --color-error-content: oklch(96% 0.015 12.422);
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.21875rem;
+  --size-field: 0.21875rem;
+  --border: 1.5px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@plugin "../vendor/daisyui-theme" {
+  name: "light";
+  default: true;
+  prefersdark: false;
+  color-scheme: "light";
+  --color-base-100: oklch(98% 0 0);
+  --color-base-200: oklch(96% 0.001 286.375);
+  --color-base-300: oklch(92% 0.004 286.32);
+  --color-base-content: oklch(21% 0.006 285.885);
+  --color-primary: oklch(70% 0.213 47.604);
+  --color-primary-content: oklch(98% 0.016 73.684);
+  --color-secondary: oklch(55% 0.027 264.364);
+  --color-secondary-content: oklch(98% 0.002 247.839);
+  --color-accent: oklch(0% 0 0);
+  --color-accent-content: oklch(100% 0 0);
+  --color-neutral: oklch(44% 0.017 285.786);
+  --color-neutral-content: oklch(98% 0 0);
+  --color-info: oklch(62% 0.214 259.815);
+  --color-info-content: oklch(97% 0.014 254.604);
+  --color-success: oklch(70% 0.14 182.503);
+  --color-success-content: oklch(98% 0.014 180.72);
+  --color-warning: oklch(66% 0.179 58.318);
+  --color-warning-content: oklch(98% 0.022 95.277);
+  --color-error: oklch(58% 0.253 17.585);
+  --color-error-content: oklch(96% 0.015 12.422);
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.21875rem;
+  --size-field: 0.21875rem;
+  --border: 1.5px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* Add variants based on LiveView classes */
+@custom-variant phx-click-loading (.phx-click-loading&, .phx-click-loading &);
+@custom-variant phx-submit-loading (.phx-submit-loading&, .phx-submit-loading &);
+@custom-variant phx-change-loading (.phx-change-loading&, .phx-change-loading &);
+
+/* Use the data attribute for dark mode  */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Make LiveView wrapper divs transparent for layout */
+[data-phx-session], [data-phx-teleported-src] { display: contents }
+
+/* This file is for your main application CSS */
+
+.spectator-shell {
+  height: calc(100dvh - 4rem);
+  background:
+    radial-gradient(circle at top left, color-mix(in oklab, oklch(70% 0.21 277) 16%, transparent), transparent 28rem),
+    radial-gradient(circle at bottom right, color-mix(in oklab, oklch(68% 0.16 245) 14%, transparent), transparent 30rem),
+    linear-gradient(180deg, color-mix(in oklab, white 96%, oklch(68% 0.16 245) 4%), white);
+  overflow: hidden;
+  padding: 0;
+}
+
+.spectator-board {
+  --edge-gap: 0.5rem;
+  --panel-gap: 0.75rem;
+  --side-panel-width: clamp(11rem, 15vw, 14rem);
+  --dice-size: clamp(3rem, 4vw, 3.75rem);
+  height: 100%;
+  position: relative;
+}
+
+.dice-panel {
+  animation: board-card-enter 360ms ease-out both;
+  left: 50%;
+  position: absolute;
+  top: var(--edge-gap);
+  translate: -50% 0;
+  z-index: 8;
+}
+
+.dice-history-shell > summary::-webkit-details-marker {
+  display: none;
+}
+
+.dice-history-shell:not([open]) .dice-history-popover {
+  display: none;
+}
+
+.dice-history-popover {
+  left: 50%;
+  max-width: calc(100vw - 2rem);
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  translate: -50% 0;
+  width: min(34rem, calc(100vw - 2rem));
+  z-index: 12;
+}
+
+.dice-roll-modal {
+  align-items: center;
+  background: color-mix(in oklab, black 45%, transparent);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 1rem;
+  position: fixed;
+  z-index: 60;
+}
+
+.dice-roll-card {
+  animation: dice-roll-pop 260ms ease-out both;
+  max-width: min(32rem, 100%);
+  width: 100%;
+}
+
+.die-face {
+  align-items: center;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 4.25rem;
+  padding: 0.6rem;
+  transition: transform 240ms ease, box-shadow 240ms ease;
+}
+
+.die-face.die-rolling {
+  animation: die-shake 380ms ease-in-out infinite;
+}
+
+.die-face.die-settled {
+  animation: die-pop 360ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  box-shadow: 0 0 0 3px color-mix(in oklab, oklch(75% 0.18 70) 35%, transparent),
+    0 12px 30px color-mix(in oklab, oklch(75% 0.18 70) 25%, transparent);
+}
+
+.die-total {
+  transition: opacity 240ms ease, transform 240ms ease;
+}
+
+.die-total.die-total-pending {
+  opacity: 0.35;
+  transform: translateY(4px) scale(0.96);
+}
+
+.die-total.die-total-revealed {
+  animation: die-total-reveal 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.chat-panel {
+  bottom: var(--edge-gap);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  left: calc(var(--edge-gap) + var(--side-panel-width) + var(--panel-gap));
+  min-height: 0;
+  position: absolute;
+  right: calc(var(--edge-gap) + var(--side-panel-width) + var(--panel-gap));
+  top: calc(var(--edge-gap) + var(--dice-size) + var(--panel-gap));
+}
+
+.scroll-resume-button {
+  bottom: 6.25rem;
+  left: 50%;
+  position: absolute;
+  translate: -50% 0;
+  z-index: 6;
+}
+
+.scroll-resume-button[hidden] {
+  display: none;
+}
+
+.chat-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+  scroll-behavior: smooth;
+}
+
+.human-input-composer {
+  background: color-mix(in oklab, white 94%, oklch(68% 0.16 245) 6%);
+  border-color: color-mix(in oklab, oklch(68% 0.16 245) 48%, transparent);
+  flex: 0 0 auto;
+}
+
+.human-input-composer-waiting {
+  border-color: oklch(68% 0.16 245);
+  box-shadow: 0 0 0 3px color-mix(in oklab, oklch(68% 0.16 245) 22%, transparent),
+    0 18px 45px color-mix(in oklab, black 10%, transparent);
+}
+
+.character-panel {
+  border: 1px solid color-mix(in oklab, oklch(68% 0.16 245) 55%, transparent);
+  border-radius: 1.5rem;
+  background: color-mix(in oklab, white 94%, oklch(68% 0.16 245) 6%);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: clamp(0.75rem, 1.8vw, 1.25rem);
+  position: absolute;
+  box-shadow: 0 18px 45px color-mix(in oklab, black 8%, transparent);
+  animation: board-card-enter 420ms ease-out both;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    translate 180ms ease;
+  height: calc((100% - (var(--edge-gap) * 2) - var(--panel-gap)) / 2);
+  width: var(--side-panel-width);
+  z-index: 4;
+}
+
+.character-panel-active {
+  border-color: oklch(68% 0.16 245);
+  box-shadow: 0 0 0 3px color-mix(in oklab, oklch(68% 0.16 245) 22%, transparent),
+    0 18px 45px color-mix(in oklab, black 10%, transparent);
+  translate: 0 -2px;
+}
+
+.character-panel-top-left {
+  animation-delay: 40ms;
+  left: var(--edge-gap);
+  top: var(--edge-gap);
+}
+
+.character-panel-top-right {
+  animation-delay: 100ms;
+  right: var(--edge-gap);
+  top: var(--edge-gap);
+}
+
+.character-panel-bottom-left {
+  animation-delay: 160ms;
+  bottom: var(--edge-gap);
+  left: var(--edge-gap);
+}
+
+.character-panel-bottom-right {
+  animation-delay: 220ms;
+  bottom: var(--edge-gap);
+  right: var(--edge-gap);
+}
+
+.spectator-event {
+  animation: chat-message-enter 260ms ease-out both;
+}
+
+.dice-result-target {
+  scroll-margin-block: 1rem;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.dice-roll-target-highlight {
+  border-color: oklch(75% 0.18 70);
+  box-shadow: 0 0 0 4px color-mix(in oklab, oklch(75% 0.18 70) 35%, transparent);
+  animation: dice-target-pulse 1200ms ease-out both;
+}
+
+.tw-block {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+[data-theme="dark"] .character-panel {
+  background: color-mix(in oklab, oklch(20.15% 0.012 254.09) 92%, oklch(68% 0.16 245) 8%);
+  box-shadow: 0 18px 45px color-mix(in oklab, black 35%, transparent);
+}
+
+[data-theme="dark"] .human-input-composer {
+  background: color-mix(in oklab, oklch(20.15% 0.012 254.09) 92%, oklch(68% 0.16 245) 8%);
+}
+
+[data-theme="dark"] .spectator-shell {
+  background:
+    radial-gradient(circle at top left, color-mix(in oklab, oklch(70% 0.21 277) 18%, transparent), transparent 28rem),
+    radial-gradient(circle at bottom right, color-mix(in oklab, oklch(68% 0.16 245) 16%, transparent), transparent 30rem),
+    linear-gradient(180deg, oklch(20.15% 0.012 254.09), oklch(16% 0.012 254.09));
+}
+
+.character-panel-top-left,
+.character-panel-top-right,
+.character-panel-bottom-left,
+.character-panel-bottom-right {
+  grid-area: auto;
+}
+
+@media (min-width: 768px) {
+  .spectator-board {
+    --side-panel-width: clamp(12rem, 16vw, 15rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .spectator-board {
+    --side-panel-width: clamp(13rem, 16vw, 17rem);
+  }
+}
+
+@media (max-width: 767px) {
+  .spectator-shell {
+    height: auto;
+    min-height: calc(100dvh - 4rem);
+    overflow: visible;
+  }
+
+  .spectator-board {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: 1fr 1fr;
+    height: auto;
+    padding: 0.75rem;
+  }
+
+  .dice-panel,
+  .dice-history-popover,
+  .chat-panel,
+  .character-panel {
+    bottom: auto;
+    left: auto;
+    position: relative;
+    right: auto;
+    top: auto;
+    translate: none;
+    width: auto;
+  }
+
+  .dice-panel {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
+  .dice-history-popover {
+    left: 50%;
+    max-width: 100%;
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    translate: -50% 0;
+    width: calc(100% - 1.5rem);
+    z-index: 12;
+  }
+
+  .character-panel {
+    height: 12rem;
+  }
+
+  .chat-panel {
+    grid-column: 1 / -1;
+    height: 65dvh;
+    min-height: 24rem;
+  }
+
+  .scroll-resume-button {
+    position: fixed;
+  }
+}
+
+@keyframes board-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes chat-message-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dice-roll-pop {
+  from {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.96) rotate(-1deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes dice-target-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, oklch(75% 0.18 70) 55%, transparent);
+  }
+
+  35% {
+    box-shadow: 0 0 0 6px color-mix(in oklab, oklch(75% 0.18 70) 35%, transparent);
+  }
+
+  100% {
+    box-shadow: 0 0 0 12px transparent;
+  }
+}
+
+@keyframes die-shake {
+  0% {
+    transform: rotate(-7deg) translateY(0);
+  }
+
+  25% {
+    transform: rotate(8deg) translateY(-3px);
+  }
+
+  50% {
+    transform: rotate(-5deg) translateY(2px);
+  }
+
+  75% {
+    transform: rotate(6deg) translateY(-2px);
+  }
+
+  100% {
+    transform: rotate(-7deg) translateY(0);
+  }
+}
+
+@keyframes die-pop {
+  0% {
+    transform: scale(1.18) rotate(-3deg);
+  }
+
+  50% {
+    transform: scale(0.94) rotate(2deg);
+  }
+
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes die-total-reveal {
+  0% {
+    opacity: 0.35;
+    transform: translateY(8px) scale(0.92);
+  }
+
+  60% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.06);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-scroll {
+    scroll-behavior: auto;
+  }
+
+  .dice-panel,
+  .dice-roll-card,
+  .dice-roll-target-highlight,
+  .character-panel,
+  .spectator-event,
+  .die-face.die-rolling,
+  .die-face.die-settled,
+  .die-total.die-total-revealed {
+    animation: none;
+  }
+
+  .character-panel {
+    transition: none;
+  }
+}
